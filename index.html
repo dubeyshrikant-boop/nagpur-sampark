@@ -796,4 +796,10 @@ $('setov').onclick=e=>{if(e.target===$('setov'))closeSettings()};
 $('setbtn').onclick=openSettings;
 $('lockbtn').onclick=()=>{R=[];SRCH=null;$('app').hidden=true;$('lock').hidden=false;$('code').value=LS.get('nls_code','');$('prog').hidden=true;$('lockmsg').textContent=''};
 </script>
+<style id="viewonly">#lxlsx,#lcsv,#lvcf,#lcopy{display:none!important}body{-webkit-user-select:none;user-select:none}input,textarea,select{-webkit-user-select:text;user-select:text}@media print{body{display:none!important}}</style>
+<script>(function(){var no=function(e){e.preventDefault();e.stopPropagation();return false};
+document.addEventListener('contextmenu',no,true);
+document.addEventListener('copy',function(e){if(!/INPUT|TEXTAREA/.test((e.target||{}).tagName||''))no(e)},true);
+document.addEventListener('keydown',function(e){var k=(e.key||'').toLowerCase();if((e.ctrlKey||e.metaKey)&&(k==='s'||k==='p'))no(e)},true);
+window.addEventListener('load',function(){['exportXLSX','exportCSV','copyList'].forEach(function(f){try{window[f]=function(){}}catch(e){}});['lxlsx','lcsv','lvcf','lcopy'].forEach(function(i){var b=document.getElementById(i);if(b){b.onclick=null;b.remove()}})});})();</script>
 </body></html>
