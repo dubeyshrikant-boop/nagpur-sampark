@@ -432,7 +432,7 @@ async function unlock(code){
    const k=await kek(m[2],g.salt,META.kdf.code);
    for(const c of META.chunks){if(c.gw[m[1]])jobs.push([c,await tryUnwrap(k,c.gw[m[1]])])}
    SCOPE={type:'group',gid:m[1],label:g.label}}
-  else{const k=await kek(code,META.admin.salt,META.kdf.admin);const mk=await tryUnwrap(k,META.admin);
+  else{let mk;try{const k=await kek(code,META.admin.salt,META.kdf.admin);mk=await tryUnwrap(k,META.admin)}catch(e){if(!META.admin2)throw e;const k2=await kek(code,META.admin2.salt,META.kdf.admin);mk=await tryUnwrap(k2,META.admin2)}
    for(const c of META.chunks)jobs.push([c,await unwrap(mk,c.aw)]);SCOPE={type:'admin',label:'सर्व ६ विधानसभा · प्रशासक'}}
   R=[];let done=0;const metas=[];setProg(.1,'डेटा उघडत आहे…');
   const q=jobs.slice();async function worker(){while(q.length){const[c,k]=q.shift();const d=await openChunk(c,k);metas.push(d.meta);for(const r of d.rows)R.push(r);done++;if(done%8===0||done===jobs.length)setProg(.1+.85*done/jobs.length,`डेटा उघडत आहे… ${Math.round(done/jobs.length*100)}%`)}}
